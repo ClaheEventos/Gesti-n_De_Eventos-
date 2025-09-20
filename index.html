@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clahé Eventos - Conectarse</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: 
+        repeating-linear-gradient(245deg, rgb(0,0,0) 0px, rgb(0,0,0) 30px, transparent 30px, transparent 35px),
+        repeating-linear-gradient(164deg, rgb(0,0,0) 0px, rgb(0,0,0) 30px, transparent 30px, transparent 35px),
+        repeating-linear-gradient(367deg, rgb(0,0,0) 0px, rgb(0,0,0) 30px, transparent 30px, transparent 35px),
+        linear-gradient(119deg, rgb(247,232,77), rgba(195,9,9,0));
+            color: #fff; /* Texto blanco por defecto */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden; /* Oculta el exceso de las formas */
+        }
+
+       
+
+        .container {
+            position: relative;
+            background-color: rgba(0, 0, 0, 1); 
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); /* Sombra dorada */
+            z-index: 1; /* Asegura que el contenido esté sobre las formas */
+            border: 1px solid rgba(255, 215, 0, 0.4); /* Borde dorado sutil */
+        }
+
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            color: #ffffff; 
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700; 
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="tel"] {
+    width: calc(100% - 20px);
+    padding: 12px 10px;
+    background-color: #1a1a1a;
+    border: 1px solid #ffd700;
+    border-radius: 8px;
+    color: #ffd700;
+    font-size: 1em;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="tel"]:focus {
+            border-color: #FFD700; /* Borde dorado al enfocar */
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #FFD700;
+            border-radius: 4px;
+            background-color: #222;
+            cursor: pointer;
+            position: relative;
+            outline: none;
+        }
+
+        .checkbox-group input[type="checkbox"]:checked {
+            background-color: #FFD700;
+            border-color: #FFD700;
+        }
+
+        .checkbox-group input[type="checkbox"]:checked::after {
+            content: '✓';
+            color: #000;
+            font-size: 14px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            color: #ccc;
+            font-weight: normal;
+            font-size: 0.9em;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        button[type="submit"] {
+            width: 70%;;
+            padding: 15px;
+            background: linear-gradient(to right, #DAA520, #FFD700); /* Botón degradado dorado */
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Animación de fondo sutil */
+        @keyframes pulseGold {
+            0% { opacity: 0.2; transform: scale(1) rotate(-30deg); }
+            50% { opacity: 0.3; transform: scale(1.05) rotate(-35deg); }
+            100% { opacity: 0.2; transform: scale(1) rotate(-30deg); }
+        }
+
+        .gold-curve-top-left {
+            animation: pulseGold 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseGold2 {
+            0% { opacity: 0.2; transform: scale(1) rotate(60deg); }
+            50% { opacity: 0.3; transform: scale(1.05) rotate(65deg); }
+            100% { opacity: 0.2; transform: scale(1) rotate(60deg); }
+        }
+        .gold-curve-bottom-right {
+            animation: pulseGold2 9s infinite alternate ease-in-out;
+        }
+
+        /* Estilos para el texto de Quilmes, Buenos Aires */
+        .location-info {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8em;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="gold-curve-top-left"></div>
+    <div class="gold-curve-bottom-right"></div>
+
+  <div class="container">
+    <div class="logo">
+        <img src="logo.png" alt="logo">
+    </div>
+        <h2>Por favor, completá tus datos para conectarte</h2>
+
+        <form action="/submit" method="POST">
+            <div class="form-group">
+                <label for="nombre">Nombre y Apellido</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre y apellido completo">
+            </div>
+
+            <div class="form-group">
+                <label for="edad">Edad</label>
+                <input type="number" id="edad" name="edad" required placeholder="Tu edad">
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 1123456789">
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="acepto" name="acepto" required>
+                <label for="acepto">Acepto los Términos y Condiciones</label>
+            </div>
+
+            <input type="hidden" name="token" value="">
+            <input type="hidden" name="clientMac" value="">
+            <input type="hidden" name="apMac" value="">
+            <input type="hidden" name="ssid" value="">
+
+            <button type="submit">Conectarme</button>
+        </form>
+    </div>
+
+   
+</body>
+</html>
